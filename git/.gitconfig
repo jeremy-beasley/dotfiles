@@ -65,7 +65,7 @@
   newHighlight = green bold 22
 
 [credential]
-  helper = osxkeychain
+	helper = osxkeychain
 
 [grep]
   lineNumber = true
