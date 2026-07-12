@@ -190,8 +190,6 @@ source <(ng completion script)
 
 # Enable prompt through Starship
 # Update prompt because of slowness. See issue here - https://github.com/spaceship-prompt/spaceship-prompt/discussions/984
-SPACESHIP_GIT_STATUS_SHOW=false
-SPACESHIP_NODE_SHOW=false
 eval "$(starship init zsh)"
 
 # The next line updates PATH for the Google Cloud SDK.

@@ -30,8 +30,8 @@ apps=(
   git
   git-extras
   go
-  gnu-sed --with-default-names
-  grep --with-default-names
+  gnu-sed
+  grep
   hstr
   hub
   httpie
