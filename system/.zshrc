@@ -202,3 +202,6 @@ if [ -f '/Users/beasley/Desktop/google-cloud-sdk/completion.zsh.inc' ]; then . '
 
 # Added by Antigravity
 export PATH="/Users/jeremy/.antigravity/antigravity/bin:$PATH"
+
+export EDITOR=nvim
+export VISUAL=nvim

@@ -56,6 +56,7 @@ apps=(
   tmux
   tpm
   tree
+  uv
   vim
   wget
   wifi-password
