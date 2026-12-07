@@ -1,0 +1,33 @@
+
+#!/usr/bin/env bash
+#
+# tmux-owl-theme — flips tmux's status bar / pane borders between the
+# owl-dark and owl-light Ghostty palettes based on current macOS appearance.
+#
+# Invoked automatically on client attach and via a manual refresh keybinding
+# (see the .tmux.conf snippet that ships alongside this). Deliberately only
+# touches *-style options (status-style, pane-border-style, etc.) and never
+# status-left/status-right's own format text — that's what lets it be safely
+# embedded inside status-right as a silent polling trigger every
+# `status-interval` seconds without clobbering itself.
+#
+# Install: save as ~/.dotfiles/bin/tmux-owl-theme and `chmod +x` it.
+ 
+if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
+  tmux set-option -g status-style       "bg=#232220,fg=#C9C6C3"
+  tmux set-option -g status-left-style  "fg=#D87459,bold"
+  tmux set-option -g status-right-style "fg=#8F9790"
+  tmux set-option -g pane-border-style        "fg=#5C5855"
+  tmux set-option -g pane-active-border-style "fg=#D87459"
+  tmux set-option -g window-status-style         "fg=#5C5855"
+  tmux set-option -g window-status-current-style "fg=#F0ECE8,bg=#373432,bold"
+else
+  tmux set-option -g status-style       "bg=#EDE9E5,fg=#3A3836"
+  tmux set-option -g status-left-style  "fg=#C1562F,bold"
+  tmux set-option -g status-right-style "fg=#5F6B60"
+  tmux set-option -g pane-border-style        "fg=#B0ADAA"
+  tmux set-option -g pane-active-border-style "fg=#C1562F"
+  tmux set-option -g window-status-style         "fg=#B0ADAA"
+  tmux set-option -g window-status-current-style "fg=#131313,bg=#D0CDCA,bold"
+fi
+ 
