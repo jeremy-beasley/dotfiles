@@ -159,3 +159,8 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 # The original version is saved in .bash_profile.pysave
 PATH="/Library/Frameworks/Python.framework/Versions/3.10/bin:${PATH}"
 export PATH
+. "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/jeremy/.local/bin:$PATH"
