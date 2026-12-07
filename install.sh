@@ -40,12 +40,15 @@ fi
 # Install plugins
 vim +PlugInstall
 
-# Configure other package managers & packages (brew, npm, brew-cask, ruby, python)
-. "$DOTFILES_DIR/install/brew-core.sh"
+# Homebrew + packages (see Brewfile)
+if is-macos; then
+  is-executable brew || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null)"
+  brew bundle --file "$DOTFILES_DIR/Brewfile"
+fi
+
+# Global npm packages
 . "$DOTFILES_DIR/install/npm.sh"
-. "$DOTFILES_DIR/install/brew-cask.sh"
-. "$DOTFILES_DIR/install/gem.sh"
-. "$DOTFILES_DIR/install/pip.sh"
 
 # Run tests
 if is-executable bats; then bats test/*.bats; else echo "Skipped: tests (missing: bats)"; fi
