@@ -10,7 +10,7 @@ Shout out to Lars Kappert for his excellent [intro to dotfiles](https://medium.c
 ├── bin/                  # dotfiles, tat, term-notify, tmux-owl-theme, xmlrss
 ├── ghostty/              # Ghostty config + owl-dark/owl-light themes
 ├── git/                  # .gitconfig, .gitignore_global
-├── install/npm.sh        # node (nvm) + global npm packages
+├── install/npm.sh        # node via nvm
 ├── install.sh            # symlinks, vim-plug, brew bundle, npm, tests
 ├── macos/                # defaults.sh, dock.sh, iterm prefs
 ├── remote-install.sh
@@ -29,7 +29,7 @@ Run from anywhere. It:
 3. Symlinks config into place (`~/.zshrc`, `~/.tmux.conf`, `~/.vimrc`, git, Ghostty, ...).
 4. Sets up vim-plug and installs vim plugins.
 5. Installs Homebrew if missing and runs `brew bundle` on the `Brewfile`.
-6. Installs node via nvm and global npm packages.
+6. Installs node (LTS) via nvm.
 7. Runs the bats tests, then any `~/.extra/install.sh`.
 
 ### system/

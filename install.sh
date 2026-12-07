@@ -47,7 +47,7 @@ if is-macos; then
   brew bundle --file "$DOTFILES_DIR/Brewfile"
 fi
 
-# Global npm packages
+# Node (nvm)
 . "$DOTFILES_DIR/install/npm.sh"
 
 # Run tests
