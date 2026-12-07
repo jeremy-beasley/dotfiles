@@ -33,8 +33,8 @@ ln -sfnv "$DOTFILES_DIR/ghostty/config.ghostty" "$HOME/Library/Application Suppo
 ln -sfnv "$DOTFILES_DIR/ghostty/themes" ~/.config/ghostty/themes
 
 # Configure vim with vim-plug and initialize plugins
-# Clone Vundle if doesn't exist
-if [ ! -d "~/.vim" ]; then
+# Fetch vim-plug if missing
+if [ ! -f "$HOME/.vim/autoload/plug.vim" ]; then
 	curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
     	https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 fi
@@ -42,7 +42,7 @@ fi
 vim +PlugInstall
 
 # Configure other package managers & packages (brew, npm, bash, brek-cask, ruby, python)
-. "$DOTFILES_DIR/install/brew.sh"
+. "$DOTFILES_DIR/install/brew-core.sh"
 . "$DOTFILES_DIR/install/npm.sh"
 . "$DOTFILES_DIR/install/bash.sh"
 . "$DOTFILES_DIR/install/brew-cask.sh"

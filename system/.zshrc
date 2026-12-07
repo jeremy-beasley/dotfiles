@@ -160,7 +160,7 @@ if type rg &> /dev/null; then
 fi
 
 # Set auto cd 
-set opt AUTO_CD
+setopt AUTO_CD
 
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
@@ -183,7 +183,7 @@ unset __conda_setup
 
 
 # Load Angular CLI autocompletion.
-source <(ng completion script)
+(( $+commands[ng] )) && source <(ng completion script)
 
 # Load zsh highlighting 
 # source #{HOMEBREW_PREFIX}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
