@@ -14,8 +14,7 @@ DOTFILES_EXTRA_DIR="$HOME/.extra"
 # Update dotfiles from github repo 
 if is-executable git -a -d "$DOTFILES_DIR/.git"; then git --work-tree="$DOTFILES_DIR" --git-dir="$DOTFILES_DIR/.git" pull origin master; fi
 
-# Create symlinks from repo to where Bash expects it
-ln -sfv "$DOTFILES_DIR/system/.bash_profile" ~
+# Create symlinks from repo to where the tools expect them
 ln -sfv "$DOTFILES_DIR/system/.inputrc" ~
 ln -sfv "$DOTFILES_DIR/system/.gemrc" ~
 ln -sfv "$DOTFILES_DIR/system/.tmux.conf" ~
@@ -41,10 +40,9 @@ fi
 # Install plugins
 vim +PlugInstall
 
-# Configure other package managers & packages (brew, npm, bash, brek-cask, ruby, python)
+# Configure other package managers & packages (brew, npm, brew-cask, ruby, python)
 . "$DOTFILES_DIR/install/brew-core.sh"
 . "$DOTFILES_DIR/install/npm.sh"
-. "$DOTFILES_DIR/install/bash.sh"
 . "$DOTFILES_DIR/install/brew-cask.sh"
 . "$DOTFILES_DIR/install/gem.sh"
 . "$DOTFILES_DIR/install/pip.sh"
