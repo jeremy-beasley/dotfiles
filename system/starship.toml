@@ -7,37 +7,42 @@ $line_break\
 $python\
 $character"""
 
+
+
 [directory]
-style = "blue"
+style = "#C9654A"   # owl accent (dark-palette "red" slot) — reads fine on both light/dark bg
 
 [character]
-success_symbol = "[❯](purple)"
-error_symbol = "[❯](red)"
-vimcmd_symbol = "[❮](green)"
-
-# [git_branch]
-# format = "[$branch]($style)"
-# style = "bright-black"
-
-# [git_status]
-# format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)"
-# style = "cyan"
-# conflicted = "​"
-# untracked = "​"
-# modified = "​"
-# staged = "​"
-# renamed = "​"
-# deleted = "​"
-# stashed = "≡"
-
-# [git_state]
-# format = '\([$state( $progress_current/$progress_total)]($style)\) '
-# style = "bright-black"
+success_symbol = "[❯](#8F9790)"   # sage green (owl palette 2) instead of generic purple
+error_symbol = "[❯](#C9654A)"     # terracotta instead of generic red
+vimcmd_symbol = "[❮](#B6A878)"    # muted gold instead of generic green
 
 [cmd_duration]
 format = "[$duration]($style) "
-style = "yellow"
+style = "#B6A878"   # muted gold, was plain "yellow"
 
 [python]
 format = "[$virtualenv]($style) "
+style = "#5C5855"   # owl bright-black, was "bright-black" (keeps it, now literal)
+
+
+
+[git_branch]
+format = "[$branch]($style) "
+style = "#858C92"   # owl muted blue-gray
+
+[git_status]
+format = "[($all_status$ahead_behind)]($style) "
+style = "#C9654A"
+conflicted = "​"
+untracked = "​"
+modified = "​"
+staged = "​"
+renamed = "​"
+deleted = "​"
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "bright-black"
+

@@ -1,5 +1,8 @@
 # Open man page as PDF
 
+# Point starship at the tracked config
+export STARSHIP_CONFIG="$DOTFILES_DIR/system/starship.toml"
+
 manpdf() {
   man -t "$1" | open -f -a /Applications/Preview.app/
 }
