@@ -76,6 +76,15 @@ setopt AUTO_CD
 
 # --- fzf / ripgrep ---------------------------------------------------------
 [[ -f ~/.fzf.zsh ]] && source ~/.fzf.zsh
+# Ctrl-R is taken by a global macOS shortcut: move fzf history search to Ctrl-G
+# and restore zsh's built-in incremental search on Ctrl-R.
+if (( $+widgets[fzf-history-widget] )); then
+  for m in viins vicmd; do
+    bindkey -M $m '^G' fzf-history-widget
+    bindkey -M $m '^R' history-incremental-search-backward
+  done
+  unset m
+fi
 if (( $+commands[rg] )); then
   export FZF_DEFAULT_COMMAND='rg --files'
   export FZF_DEFAULT_OPTS='-m'
