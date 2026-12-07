@@ -1,0 +1,11 @@
+#!/bin/sh
+# Send a desktop notification via OSC 777 to the controlling terminal (Ghostty).
+# Usage: term-notify [title] [body]
+title="${1:-Claude Code}"; body="${2:-Needs your input}"
+seq=$(printf '\033]777;notify;%s;%s\007' "$title" "$body")
+if [ -n "$TMUX" ]; then
+  # tmux needs DCS passthrough (requires `set -g allow-passthrough on`)
+  seq=$(printf '\033Ptmux;\033%s\033\\' "$seq")
+fi
+printf '%s' "$seq" > /dev/tty 2>/dev/null
+exit 0

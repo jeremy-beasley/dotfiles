@@ -27,6 +27,11 @@ ln -sfv "$DOTFILES_DIR/vim/.vimrc" ~
 ln -sfv "$DOTFILES_DIR/system/.asciinema_config" ~/.config/asciinema/config
 ln -sfv "$DOTFILES_DIR/system/.zshrc" ~
 
+# Ghostty
+mkdir -p ~/.config/ghostty "$HOME/Library/Application Support/com.mitchellh.ghostty"
+ln -sfnv "$DOTFILES_DIR/ghostty/config.ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+ln -sfnv "$DOTFILES_DIR/ghostty/themes" ~/.config/ghostty/themes
+
 # Configure vim with vim-plug and initialize plugins
 # Clone Vundle if doesn't exist
 if [ ! -d "~/.vim" ]; then
