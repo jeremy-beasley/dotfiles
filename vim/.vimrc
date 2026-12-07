@@ -97,10 +97,12 @@ Plug 'folke/todo-comments.nvim'
 " Plug 'itchyny/lightline.vim'
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
-let g:airline_theme='nord'
+" let g:airline_theme='nord'
 
 " Nord color scheme
-Plug 'arcticicestudio/nord-vim'
+" Plug 'arcticicestudio/nord-vim'
+Plug 'duarteocarmo/cursor-themes.nvim'
+
 
 " Alt Nord color scheme that has dark / light support  - KIND of works but not
 " completely
@@ -183,7 +185,7 @@ call plug#end()
 set termguicolors
 
 " Set colorscheme 
-colorscheme nord
+" colorscheme nord
 " colorscheme onehalfdark
 " let g:seoul256_background = 233
 " let g:seoul256_light_background = 256
@@ -192,7 +194,22 @@ colorscheme nord
 " set background=dark 
 " set background=light
 
+function! s:SyncThemeWithMacOS() abort
+  let l:mode = system('defaults read -g AppleInterfaceStyle 2>/dev/null')
+  if l:mode =~# 'Dark'
+    set background=dark
+    colorscheme cursor-dark
+    let g:airline_theme = 'base16_default'
+  else
+    set background=light
+    colorscheme cursor-light
+    let g:airline_theme = 'papercolor'
+  endif
+endfunction
 
+call s:SyncThemeWithMacOS()
+" Re-check whenever you focus vim again, in case you switched appearance mid-session
+autocmd FocusGained * call s:SyncThemeWithMacOS()
 
 " Configure lightline colorscheme 
 " let g:lightline = {
@@ -204,7 +221,7 @@ colorscheme nord
 map <C-n> :NERDTreeToggle<CR>
 let g:NERDTreeShowHidden=1
 set encoding=utf8
-set guifont=FuraCode\ Nerd\ Font\ Retina:h12
+set guifont=FiraCode\ Nerd\ Font\ Retina:h12
 
 " Open NerdTree automatically if open vim with directory
 autocmd StdinReadPre * let s:std_in=1
