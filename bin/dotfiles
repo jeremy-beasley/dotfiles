@@ -8,13 +8,13 @@ sub_help () {
   echo "Usage: $BIN_NAME <command>"
   echo
   echo "Commands:"
-  echo "   clean            Clean up caches (brew, npm)"
+  echo "   clean            Clean up caches (brew)"
   echo "   dock             Apply macOS Dock settings"
   echo "   edit             Open dotfiles in IDE ($DOTFILES_IDE) and Git GUI ($DOTFILES_GIT_GUI)"
   echo "   help             This help message"
   echo "   macos            Apply macOS system defaults"
   echo "   test             Run tests"
-  echo "   update           Update packages and pkg managers (OS, brew, npm)"
+  echo "   update           Update packages and pkg managers (OS, brew)"
 }
 
 sub_edit () {
@@ -31,13 +31,10 @@ sub_update () {
   brew update
   brew upgrade
   brew bundle --file "$DOTFILES_DIR/Brewfile"
-  npm install npm -g
-  npm update -g
 }
 
 sub_clean () {
   brew cleanup
-  npm cache clean
 }
 
 sub_macos () {

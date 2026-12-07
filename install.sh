@@ -14,22 +14,22 @@ DOTFILES_EXTRA_DIR="$HOME/.extra"
 # Update dotfiles from github repo 
 if is-executable git -a -d "$DOTFILES_DIR/.git"; then git --work-tree="$DOTFILES_DIR" --git-dir="$DOTFILES_DIR/.git" pull origin master; fi
 
-# Create symlinks from repo to where the tools expect them
-ln -sfv "$DOTFILES_DIR/system/.inputrc" ~
-ln -sfv "$DOTFILES_DIR/system/.gemrc" ~
-ln -sfv "$DOTFILES_DIR/system/.tmux.conf" ~
-ln -sfv "$DOTFILES_DIR/system/.condarc" ~
-ln -sfv "$DOTFILES_DIR/system/.ctags" ~
-ln -sfv "$DOTFILES_DIR/git/.gitconfig" ~
-ln -sfv "$DOTFILES_DIR/git/.gitignore_global" ~
-ln -sfv "$DOTFILES_DIR/vim/.vimrc" ~
-ln -sfv "$DOTFILES_DIR/system/.asciinema_config" ~/.config/asciinema/config
-ln -sfv "$DOTFILES_DIR/system/.zshrc" ~
+# Symlink helper: link <repo-relative source> <absolute target>
+link() { mkdir -p "$(dirname "$2")" && ln -sfnv "$DOTFILES_DIR/$1" "$2"; }
 
-# Ghostty
-mkdir -p ~/.config/ghostty "$HOME/Library/Application Support/com.mitchellh.ghostty"
-ln -sfnv "$DOTFILES_DIR/ghostty/config.ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
-ln -sfnv "$DOTFILES_DIR/ghostty/themes" ~/.config/ghostty/themes
+# Create symlinks from repo to where the tools expect them
+link system/.inputrc                  ~/.inputrc
+link system/.gemrc                    ~/.gemrc
+link system/.tmux.conf                ~/.tmux.conf
+link system/.condarc                  ~/.condarc
+link system/.ctags                    ~/.ctags
+link system/.zshrc                    ~/.zshrc
+link git/.gitconfig                   ~/.gitconfig
+link git/.gitignore_global            ~/.gitignore_global
+link vim/.vimrc                       ~/.vimrc
+link system/.asciinema_config         ~/.config/asciinema/config
+link ghostty/config.ghostty           "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+link ghostty/themes                   ~/.config/ghostty/themes
 
 # Configure vim with vim-plug and initialize plugins
 # Fetch vim-plug if missing

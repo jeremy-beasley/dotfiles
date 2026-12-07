@@ -31,9 +31,6 @@ unset f d
 for f in "$DOTFILES_EXTRA_DIR"/runcom/*.sh(N); do . "$f"; done
 unset f
 
-# Editor (after .env, which sets vim)
-export EDITOR=nvim VISUAL=nvim
-
 # --- History ---------------------------------------------------------------
 mkdir -p ~/.cache/zsh
 HISTSIZE=10000
