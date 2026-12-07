@@ -11,9 +11,6 @@ DOTFILES_EXTRA_DIR="$HOME/.extra"
 . "$DOTFILES_DIR/system/.function.macos"
 . "$DOTFILES_DIR/system/.function_fs"
 
-# Update dotfiles from github repo 
-if is-executable git -a -d "$DOTFILES_DIR/.git"; then git --work-tree="$DOTFILES_DIR" --git-dir="$DOTFILES_DIR/.git" pull origin master; fi
-
 # Symlink helper: link <repo-relative source> <absolute target>
 link() { mkdir -p "$(dirname "$2")" && ln -sfnv "$DOTFILES_DIR/$1" "$2"; }
 

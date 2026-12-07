@@ -22,15 +22,14 @@ Shout out to Lars Kappert for his excellent [intro to dotfiles](https://medium.c
 - - - -
 
 ### install.sh
-Run from anywhere. It:
+Run from anywhere (it does not `git pull`; update the repo yourself first). It:
 
 1. Sources common functions from `system/`.
-2. Pulls the latest from GitHub.
-3. Symlinks config into place (`~/.zshrc`, `~/.tmux.conf`, `~/.vimrc`, git, Ghostty, ...).
-4. Sets up vim-plug and installs vim plugins.
-5. Installs Homebrew if missing and runs `brew bundle` on the `Brewfile`.
-6. Installs node (LTS) via nvm.
-7. Runs the bats tests, then any `~/.extra/install.sh`.
+2. Symlinks config into place (`~/.zshrc`, `~/.tmux.conf`, `~/.vimrc`, git, Ghostty, ...).
+3. Sets up vim-plug and installs vim plugins.
+4. Installs Homebrew if missing and runs `brew bundle` on the `Brewfile`.
+5. Installs node (LTS) via nvm.
+6. Runs the bats tests, then any `~/.extra/install.sh`.
 
 ### system/
 zsh only. `.zshrc` loads, in order, `.function*`, `.env`, `.alias`, `.nvm`, `.rvm`, the `*.macos` variants, then `~/.extra/runcom/*.sh` for anything machine-specific (kept out of the repo).
