@@ -10,6 +10,7 @@ brew cask install java
 
 apps=(
   alfred
+  bettercmdtab
   dash2
   dropbox
   google-drive
