@@ -3,14 +3,14 @@ if ! is-macos -o ! is-executable brew; then
   return
 fi
 
-brew tap caskroom/cask
-brew cask install java
+brew install --cask temurin
 
 # Install packages
 
 apps=(
   alfred
-  dash2
+  bettercmdtab
+  dash
   dropbox
   google-drive
   kaleidoscope
@@ -23,19 +23,17 @@ apps=(
   qlstephen 
   qlmarkdown 
   quicklook-json 
-  qlimagesize 
   suspicious-package 
   quicklookase 
-  qlvideo
+  quicklook-video
 )
 
-brew cask install "${apps[@]}"
+brew install --cask "${apps[@]}"
 
 # Install files for devicons/nerdtree integration 
-brew tap caskroom/fonts
-brew cask install font-inconsolata-nerd-font
+brew install --cask font-inconsolata-nerd-font
 
 # Quick Look Plugins (https://github.com/sindresorhus/quick-look-plugins)
-brew cask install qlcolorcode qlstephen qlmarkdown quicklook-json qlprettypatch quicklook-csv betterzipql qlimagesize webpquicklook suspicious-package
+brew install --cask qlcolorcode qlstephen qlmarkdown quicklook-json qlprettypatch quicklook-csv webpquicklook suspicious-package
 
 # Link Hammerspoon config
