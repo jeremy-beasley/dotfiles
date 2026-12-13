@@ -1,0 +1,23 @@
+# gravity-light: from the Gravity poster palette. Generated; edit palettes.py and rerun gen.py.
+background = #FDFFF8
+foreground = #151515
+cursor-color = #FA2300
+cursor-text = #FDFFF8
+selection-background = #FFCE00
+selection-foreground = #000000
+palette = 0=#ECEDE5
+palette = 1=#E02000
+palette = 2=#008A5D
+palette = 3=#A67C00
+palette = 4=#0064B4
+palette = 5=#C2416E
+palette = 6=#00809A
+palette = 7=#222222
+palette = 8=#9A9A92
+palette = 9=#FA2300
+palette = 10=#009B69
+palette = 11=#C99A00
+palette = 12=#2F7FCC
+palette = 13=#E0608A
+palette = 14=#1594AE
+palette = 15=#000000

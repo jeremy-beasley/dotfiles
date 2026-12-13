@@ -101,7 +101,7 @@ Plug 'vim-airline/vim-airline-themes'
 
 " Nord color scheme
 " Plug 'arcticicestudio/nord-vim'
-Plug 'duarteocarmo/cursor-themes.nvim'
+" Plug 'duarteocarmo/cursor-themes.nvim'  " replaced by vim/colors/gravity.vim
 
 
 " Alt Nord color scheme that has dark / light support  - KIND of works but not
@@ -194,16 +194,21 @@ set termguicolors
 " set background=dark 
 " set background=light
 
+" gravity colorscheme + airline theme live in the repo (vim/colors, vim/autoload);
+" they match the Ghostty themes gravity-dark / gravity-light.
+set runtimepath^=~/.dotfiles/vim
+let g:airline_theme = 'gravity'
+
 function! s:SyncThemeWithMacOS() abort
   let l:mode = system('defaults read -g AppleInterfaceStyle 2>/dev/null')
-  if l:mode =~# 'Dark'
-    set background=dark
-    colorscheme cursor-dark
-    let g:airline_theme = 'base16_default'
-  else
-    set background=light
-    colorscheme cursor-light
-    let g:airline_theme = 'papercolor'
+  let l:bg = l:mode =~# 'Dark' ? 'dark' : 'light'
+  if &background !=# l:bg || get(g:, 'colors_name', '') !=# 'gravity'
+    let &background = l:bg
+    colorscheme gravity
+    if exists(':AirlineRefresh')
+      call airline#themes#gravity#refresh()
+      AirlineRefresh
+    endif
   endif
 endfunction
 

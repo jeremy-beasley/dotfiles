@@ -8,7 +8,8 @@ font-feature = "calt"
 window-padding-x = 10
 window-padding-y = 10
 # Base theme (auto-switches with macOS appearance)
-theme = light:owl-light,dark:owl-dark
+theme = light:gravity-light,dark:gravity-dark
+# previous: theme = light:owl-light,dark:owl-dark
 
 # Terminal behavior
 scrollback-limit = 100000

@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 #
 # tmux-owl-theme — flips tmux's status bar / pane borders between the
-# owl-dark and owl-light Ghostty palettes based on current macOS appearance.
+# gravity-dark and gravity-light Ghostty palettes (file name kept for existing hooks) based on current macOS appearance.
 #
 # Invoked automatically on client attach and via a manual refresh keybinding
 # (see the .tmux.conf snippet that ships alongside this). Deliberately only
@@ -13,21 +13,22 @@
 #
 # Install: save as ~/.dotfiles/bin/tmux-owl-theme and `chmod +x` it.
  
+# Colors follow the Ghostty gravity-dark / gravity-light themes (Gravity poster palette).
 if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
-  tmux set-option -g status-style       "bg=#232220,fg=#C9C6C3"
-  tmux set-option -g status-left-style  "fg=#D87459,bold"
-  tmux set-option -g status-right-style "fg=#8F9790"
-  tmux set-option -g pane-border-style        "fg=#5C5855"
-  tmux set-option -g pane-active-border-style "fg=#D87459"
-  tmux set-option -g window-status-style         "fg=#5C5855"
-  tmux set-option -g window-status-current-style "fg=#F0ECE8,bg=#373432,bold"
+  tmux set-option -g status-style       "bg=#1C1C1C,fg=#ECEDE6"
+  tmux set-option -g status-left-style  "fg=#FFCE00,bold"
+  tmux set-option -g status-right-style "fg=#B5B6AE"
+  tmux set-option -g pane-border-style        "fg=#3E3E3A"
+  tmux set-option -g pane-active-border-style "fg=#FFCE00"
+  tmux set-option -g window-status-style         "fg=#8E8E88"
+  tmux set-option -g window-status-current-style "fg=#000000,bg=#FFCE00,bold"
 else
-  tmux set-option -g status-style       "bg=#EDE9E5,fg=#3A3836"
-  tmux set-option -g status-left-style  "fg=#C1562F,bold"
-  tmux set-option -g status-right-style "fg=#5F6B60"
-  tmux set-option -g pane-border-style        "fg=#B0ADAA"
-  tmux set-option -g pane-active-border-style "fg=#C1562F"
-  tmux set-option -g window-status-style         "fg=#B0ADAA"
-  tmux set-option -g window-status-current-style "fg=#131313,bg=#D0CDCA,bold"
+  tmux set-option -g status-style       "bg=#D6D7CB,fg=#151515"
+  tmux set-option -g status-left-style  "fg=#E02000,bold"
+  tmux set-option -g status-right-style "fg=#151515"
+  tmux set-option -g pane-border-style        "fg=#9A9A92"
+  tmux set-option -g pane-active-border-style "fg=#E02000"
+  tmux set-option -g window-status-style         "fg=#4A4A46"
+  tmux set-option -g window-status-current-style "fg=#000000,bg=#FFCE00,bold"
 fi
  
