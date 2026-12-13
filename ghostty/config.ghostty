@@ -16,7 +16,15 @@ scrollback-limit = 100000
 # macOS
 macos-option-as-alt = true
 
-macos-icon = blueprint
+# App icon: dithered wallpaper crop + Gravity poster shapes (variant B), same in Light and Dark.
+# Saved alternates: ghostty/icons/variants/ (swap the path below to try one).
+macos-icon = custom
+macos-custom-icon = /Users/jeremy/.dotfiles/ghostty/icons/ghostty-icon.png
+# No-PNG alternative (experimental custom-style):
+#   macos-icon = custom-style
+#   macos-icon-frame = plastic
+#   macos-icon-ghost-color = #111111
+#   macos-icon-screen-color = #FFCE00,#FFCE00
 
 # Notifications
 desktop-notifications = true
