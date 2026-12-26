@@ -41,4 +41,5 @@ brew "asciinema"                    # linked via system/.asciinema_config
 brew "blueutil"
 brew "mole"
 cask "1password-cli"
+cask "bettercmdtab"
 cask "android-platform-tools"
