@@ -23,6 +23,7 @@ alias gd="cd ~/Drive"
 alias db="cd ~/Dropbox"
 alias dev="cd ~/Dev"
 alias c="clear"
+alias vim="nvim"          # \vim opens the old Vim
 alias reload="clear && source ~/.zshrc"
 alias g="git"
 alias rr="rm -rf"

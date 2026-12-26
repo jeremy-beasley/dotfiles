@@ -193,10 +193,16 @@ if has('nvim')
   call s:hi('GitSignsAdd', 'green', '-', '-')
   call s:hi('GitSignsChange', 'yellow', '-', '-')
   call s:hi('GitSignsDelete', 'red', '-', '-')
+  call s:hi('OkMsg', 'green', '-', '-')
+  call s:hi('MCursor', 'ctext', 'cursor', 'bold')
+  call s:hi('MCursorVisual', '-', 'sel', '-')
+  call s:hi('StatusLineRemote', 'orange', 'raise_', '-')
+  call s:hi('DiagnosticDeprecated', 'mute', '-', 'strikethrough')
   execute 'highlight DiagnosticUnderlineError gui=undercurl cterm=undercurl guisp=' . s:c['red'][0]
   execute 'highlight DiagnosticUnderlineWarn gui=undercurl cterm=undercurl guisp=' . s:c['yellow'][0]
   execute 'highlight DiagnosticUnderlineInfo gui=undercurl cterm=undercurl guisp=' . s:c['blue'][0]
   execute 'highlight DiagnosticUnderlineHint gui=undercurl cterm=undercurl guisp=' . s:c['cyan'][0]
+  execute 'highlight DiagnosticUnderlineOk gui=undercurl cterm=undercurl guisp=' . s:c['green'][0]
   for s:i in range(16)
     let g:terminal_color_{s:i} = s:ansi[s:i]
   endfor

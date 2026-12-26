@@ -7,6 +7,8 @@ font-feature = "calt"
 # Spacing
 window-padding-x = 10
 window-padding-y = 10
+# No title bar or window buttons. This also turns off Ghostty tabs (tmux does that job).
+macos-titlebar-style = hidden
 # Line drawing, 1px heavier: thickens the tmux pane borders (heavy lines grow by 2px)
 adjust-box-thickness = 1
 # Base theme (dark only)

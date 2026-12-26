@@ -19,6 +19,8 @@ cask "font-fira-code-nerd-font"     # ghostty/config.ghostty font
 
 # --- Editors ---
 brew "neovim"
+brew "tree-sitter-cli"              # LazyVim: builds syntax parsers
+brew "lazygit"                      # LazyVim: Space g g
 brew "vim"
 
 # --- Dev ---

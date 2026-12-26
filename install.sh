@@ -24,7 +24,7 @@ link system/.zshrc                    ~/.zshrc
 link git/.gitconfig                   ~/.gitconfig
 link git/.gitignore_global            ~/.gitignore_global
 link vim/.vimrc                       ~/.vimrc
-link nvim/init.vim                    ~/.config/nvim/init.vim
+link nvim                             ~/.config/nvim
 link system/.asciinema_config         ~/.config/asciinema/config
 link ghostty/config.ghostty           "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
 link ghostty/themes                   ~/.config/ghostty/themes

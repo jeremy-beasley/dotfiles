@@ -12,12 +12,13 @@ Shout out to Lars Kappert for his excellent [intro to dotfiles](https://medium.c
 ├── git/                  # .gitconfig, .gitignore_global
 ├── install/npm.sh        # node via nvm
 ├── install.sh            # symlinks, vim-plug, brew bundle, npm, tests
+├── nvim/                 # LazyVim, same setup as Omarchy, plus detach
 ├── omarchy/themes/       # detach theme for Omarchy (Linux)
 ├── macos/                # defaults.sh, dock.sh, iterm prefs
 ├── remote-install.sh
 ├── system/               # zsh/tmux/starship config, aliases, functions, env
 ├── test/                 # bats tests (also run in CI)
-└── vim/.vimrc
+└── vim/.vimrc            # old Vim setup; vim/colors is shared with Neovim
 ````
 
 - - - -
