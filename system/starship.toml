@@ -1,48 +1,50 @@
-format = """
-$username\
-$hostname\
-$directory\
-$cmd_duration\
-$line_break\
-$python\
-$character"""
-
-
-
-[directory]
-style = "#C9654A"   # owl accent (dark-palette "red" slot) — reads fine on both light/dark bg
+# One line, after Omarchy's default prompt: directory, branch, git status, prompt character.
+# Colors are terminal palette names, so the prompt follows whatever Ghostty theme is set.
+# In detach-night: purple = rose, red = ember, white = text, bright-black = grey.
+add_newline = true
+command_timeout = 200
+format = "$hostname$directory$git_branch$git_status$character"
+right_format = "$python$cmd_duration"
 
 [character]
-success_symbol = "[❯](#8F9790)"   # sage green (owl palette 2) instead of generic purple
-error_symbol = "[❯](#C9654A)"     # terracotta instead of generic red
-vimcmd_symbol = "[❮](#B6A878)"    # muted gold instead of generic green
+success_symbol = "[❯](bold purple)"
+error_symbol = "[✗](bold red)"
+vimcmd_symbol = "[❮](bold bright-black)"
 
-[cmd_duration]
-format = "[$duration]($style) "
-style = "#B6A878"   # muted gold, was plain "yellow"
+[hostname]
+format = "[$hostname]($style) "   # only shows over ssh
+style = "bright-black"
 
-[python]
-format = "[$virtualenv]($style) "
-style = "#5C5855"   # owl bright-black, was "bright-black" (keeps it, now literal)
-
-
+[directory]
+truncation_length = 2
+truncation_symbol = "…/"
+style = "white"
+repo_root_style = "bold bright-white"
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
 format = "[$branch]($style) "
-style = "#858C92"   # owl muted blue-gray
+style = "italic bright-black"
 
 [git_status]
-format = "[($all_status$ahead_behind)]($style) "
-style = "#C9654A"
-conflicted = "​"
-untracked = "​"
-modified = "​"
-staged = "​"
-renamed = "​"
-deleted = "​"
-stashed = "≡"
+format = "[$all_status$ahead_behind]($style)"
+style = "bright-black"
+ahead      = "⇡${count} "
+diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
+behind     = "⇣${count} "
+conflicted = " "
+up_to_date = " "
+untracked  = "? "
+modified   = " "
+stashed    = ""
+staged     = ""
+renamed    = ""
+deleted    = ""
 
-[git_state]
-format = '\([$state( $progress_current/$progress_total)]($style)\) '
+[cmd_duration]
+format = "[$duration]($style)"
 style = "bright-black"
 
+[python]
+format = "[$virtualenv]($style) "
+style = "bright-black"

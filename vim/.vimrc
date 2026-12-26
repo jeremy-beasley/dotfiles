@@ -83,6 +83,12 @@ highlight CursorLine ctermfg=220
 " Set color of number column on cursorline
 highlight CursorLineNR ctermfg=220
 
+" Cursor shape per mode (DECSCUSR), matching the zsh vi-mode cursor:
+" steady block in Normal, blinking beam in Insert, steady underline in Replace
+let &t_SI = "\e[5 q"
+let &t_SR = "\e[4 q"
+let &t_EI = "\e[2 q"
+
 
 """""""""""""""
 " INSTALL PLUGINS 
@@ -97,16 +103,6 @@ Plug 'folke/todo-comments.nvim'
 " Plug 'itchyny/lightline.vim'
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
-" let g:airline_theme='nord'
-
-" Nord color scheme
-" Plug 'arcticicestudio/nord-vim'
-" Plug 'duarteocarmo/cursor-themes.nvim'  " replaced by vim/colors/gravity.vim
-
-
-" Alt Nord color scheme that has dark / light support  - KIND of works but not
-" completely
-" Plug 'casonadams/nord.vim'
 
 "Disraction free writing 
 Plug 'junegunn/goyo.vim'
@@ -181,11 +177,13 @@ call plug#end()
 """"""""
 " PLUGIN CONFIGURATIONS 
 """""""""""
-" Use Nord in vim which is different from the terminal theme 
+" Exact colors, matching the terminal theme
 set termguicolors
+" Send real italics even when $TERM is screen-256color (panes opened before the tmux change)
+let &t_ZH = "\e[3m"
+let &t_ZR = "\e[23m"
 
 " Set colorscheme 
-" colorscheme nord
 " colorscheme onehalfdark
 " let g:seoul256_background = 233
 " let g:seoul256_light_background = 256
@@ -194,27 +192,22 @@ set termguicolors
 " set background=dark 
 " set background=light
 
-" gravity colorscheme + airline theme live in the repo (vim/colors, vim/autoload);
-" they match the Ghostty themes gravity-dark / gravity-light.
+" detach colorscheme + airline theme live in the repo (vim/colors, vim/autoload);
+" dark only, matching the Ghostty theme detach-night.
 set runtimepath^=~/.dotfiles/vim
-let g:airline_theme = 'gravity'
+let g:airline_theme = 'detach'
+set background=dark
+colorscheme detach
 
-function! s:SyncThemeWithMacOS() abort
-  let l:mode = system('defaults read -g AppleInterfaceStyle 2>/dev/null')
-  let l:bg = l:mode =~# 'Dark' ? 'dark' : 'light'
-  if &background !=# l:bg || get(g:, 'colors_name', '') !=# 'gravity'
-    let &background = l:bg
-    colorscheme gravity
-    if exists(':AirlineRefresh')
-      call airline#themes#gravity#refresh()
-      AirlineRefresh
-    endif
-  endif
-endfunction
+" Solid line between splits
+set fillchars+=vert:│
 
-call s:SyncThemeWithMacOS()
-" Re-check whenever you focus vim again, in case you switched appearance mid-session
-autocmd FocusGained * call s:SyncThemeWithMacOS()
+" Short status bar: mode, file, position. Errors and warnings still show when there are any.
+let g:airline#extensions#default#layout = [['a', 'c'], ['z', 'error', 'warning']]
+let g:airline_section_z = '%l:%v'
+let g:airline_mode_map = {
+      \ '__': '-', 'n': 'N', 'i': 'I', 'ic': 'I', 'R': 'R', 'Rv': 'R', 'c': 'C',
+      \ 'v': 'V', 'V': 'V', "\<C-v>": 'V', 's': 'S', 'S': 'S', "\<C-s>": 'S', 't': 'T', 'multi': 'M' }
 
 " Configure lightline colorscheme 
 " let g:lightline = {
@@ -228,13 +221,9 @@ let g:NERDTreeShowHidden=1
 set encoding=utf8
 set guifont=FiraCode\ Nerd\ Font\ Retina:h12
 
-" Open NerdTree automatically if open vim with directory
+" Open NerdTree only when vim is given a directory (ctrl+N toggles it any time)
 autocmd StdinReadPre * let s:std_in=1
 autocmd VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists("s:std_in") | exe 'NERDTree' argv()[0] | wincmd p | ene | endif
-
-" Open NerdTree automatically if no startup files are specified
-autocmd StdinReadPre * let s:std_in=1
-autocmd VimEnter * if argc() == 0 && !exists("s:std_in") | NERDTree | endif
 
 " Close vim if NerdTree is the last window open 
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif

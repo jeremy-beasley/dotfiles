@@ -7,11 +7,12 @@ Shout out to Lars Kappert for his excellent [intro to dotfiles](https://medium.c
 ````
 .
 ├── Brewfile              # brew formulae + casks (brew bundle)
-├── bin/                  # dotfiles, tat, term-notify, tmux-owl-theme, xmlrss
-├── ghostty/              # Ghostty config + owl-dark/owl-light themes
+├── bin/                  # dotfiles, tat, term-notify, xmlrss
+├── ghostty/              # Ghostty config, detach-night theme, icons
 ├── git/                  # .gitconfig, .gitignore_global
 ├── install/npm.sh        # node via nvm
 ├── install.sh            # symlinks, vim-plug, brew bundle, npm, tests
+├── omarchy/themes/       # detach theme for Omarchy (Linux)
 ├── macos/                # defaults.sh, dock.sh, iterm prefs
 ├── remote-install.sh
 ├── system/               # zsh/tmux/starship config, aliases, functions, env
@@ -34,14 +35,13 @@ Run from anywhere (it does not `git pull`; update the repo yourself first). It:
 ### system/
 zsh only. `.zshrc` loads, in order, `.function*`, `.env`, `.alias`, `.nvm`, `.rvm`, the `*.macos` variants, then `~/.extra/runcom/*.sh` for anything machine-specific (kept out of the repo).
 - `.alias*`, `.function*`, `.env`: shortcuts, helpers, environment.
-- `.tmux.conf`: tmux config, owl-themed; `bin/tmux-owl-theme` switches colors with macOS light/dark.
+- `.tmux.conf`: tmux config, dark only, colors match the Ghostty theme `detach-night`.
 - `starship.toml`: prompt (via `STARSHIP_CONFIG`).
 
 ### bin/
 - `dotfiles`: `clean`, `dock`, `edit`, `macos`, `test`, `update`.
 - `tat`: attach/create a tmux session named after the current directory.
 - `term-notify`: send a desktop notification through the terminal (Ghostty), tmux-aware. Used by Claude Code hooks.
-- `tmux-owl-theme`: recolor tmux for the current macOS appearance.
 
 ### macos/
 `defaults.sh` and `dock.sh`, heavily inspired by [Mathias Bynens](https://github.com/mathiasbynens/dotfiles/blob/master/.macos).

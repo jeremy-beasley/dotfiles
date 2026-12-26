@@ -7,19 +7,20 @@ font-feature = "calt"
 # Spacing
 window-padding-x = 10
 window-padding-y = 10
-# Base theme (auto-switches with macOS appearance)
-theme = light:gravity-light,dark:gravity-dark
-# previous: theme = light:owl-light,dark:owl-dark
+# Line drawing, 1px heavier: thickens the tmux pane borders (heavy lines grow by 2px)
+adjust-box-thickness = 1
+# Base theme (dark only)
+theme = detach-night
 
 # Terminal behavior
 scrollback-limit = 100000
 # macOS
 macos-option-as-alt = true
 
-# App icon: dithered wallpaper crop + Gravity poster shapes (variant B), same in Light and Dark.
-# Saved alternates: ghostty/icons/variants/ (swap the path below to try one).
+# App icon: the ghost in the wallpaper's big ring, on the astronaut's tether.
+# Other ghost colours: ghostty/icons/detach/. Previous icon: ghostty/icons/ghostty-icon.png
 macos-icon = custom
-macos-custom-icon = /Users/jeremy/.dotfiles/ghostty/icons/ghostty-icon.png
+macos-custom-icon = /Users/jeremy/.dotfiles/ghostty/icons/detach/detach-night-rose.png
 # No-PNG alternative (experimental custom-style):
 #   macos-icon = custom-style
 #   macos-icon-frame = plastic
