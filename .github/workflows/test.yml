@@ -1,9 +1,12 @@
- name: test
-  on: [push, pull_request]
-  jobs:
-    bats:
-      runs-on: macos-latest
-      steps:
-        - uses: actions/checkout@v4
-        - run: brew install bats-core
-        - run: bats test/*.bats
+name: test
+on: [push, pull_request]
+jobs:
+  bats:
+    runs-on: macos-latest
+    env:
+      DOTFILES_DIR: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install bats-core
+      - run: echo "$DOTFILES_DIR/bin" >> "$GITHUB_PATH"
+      - run: bats test/*.bats
