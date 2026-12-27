@@ -2,11 +2,11 @@ name: test
 on: [push, pull_request]
 jobs:
   bats:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     env:
       DOTFILES_DIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
-      - run: brew install bats-core
+      - run: sudo apt-get update && sudo apt-get install -y bats
       - run: echo "$DOTFILES_DIR/bin" >> "$GITHUB_PATH"
       - run: bats test/*.bats
