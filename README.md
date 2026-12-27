@@ -8,6 +8,7 @@ Shout out to Lars Kappert for his excellent [intro to dotfiles](https://medium.c
 .
 ├── Brewfile              # brew formulae + casks (brew bundle)
 ├── bin/                  # dotfiles, tat, term-notify, xmlrss
+├── claude/themes/        # detach theme for Claude Code (pick it with /theme)
 ├── ghostty/              # Ghostty config, detach-night theme, icons
 ├── git/                  # .gitconfig, .gitignore_global
 ├── install/npm.sh        # node via nvm

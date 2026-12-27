@@ -28,6 +28,7 @@ link nvim                             ~/.config/nvim
 link system/.asciinema_config         ~/.config/asciinema/config
 link ghostty/config.ghostty           "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
 link ghostty/themes                   ~/.config/ghostty/themes
+link claude/themes/detach.json        ~/.claude/themes/detach.json
 
 # Configure vim with vim-plug and initialize plugins
 # Fetch vim-plug if missing
