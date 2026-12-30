@@ -1,0 +1,47 @@
+# Mac bindings and plugins for Omarchy. No colors: the theme owns those.
+# Sourced from ~/.config/tmux/tmux.conf, before the theme's tmux file.
+
+# Prefix C-s, as on the Mac (replaces Omarchy's C-Space and C-b)
+set -g prefix C-s
+set -g prefix2 None
+unbind C-Space
+
+# r reloads, as on the Mac; rename window stays on tmux's default ,
+bind -N "Reload configuration" r source-file ~/.config/tmux/tmux.conf \; display "Configuration reloaded"
+
+# Pane moves that pass through to Vim; no prefix
+is_vim='echo "#{pane_current_command}" | grep -iqE "(^|\/)g?(view|n?vim?)(diff)?$"'
+bind -N "Focus pane left (Vim aware)" -n C-h if-shell "$is_vim" "send-keys C-h" "select-pane -L"
+bind -N "Focus pane down (Vim aware)" -n C-j if-shell "$is_vim" "send-keys C-j" "select-pane -D"
+bind -N "Focus pane up (Vim aware)" -n C-k if-shell "$is_vim" "send-keys C-k" "select-pane -U"
+bind -N "Focus pane right (Vim aware)" -n C-l if-shell "$is_vim" "send-keys C-l" "select-pane -R"
+bind -N "Last pane (Vim aware)" -n "C-\\" if-shell "$is_vim" "send-keys C-\\\\" "select-pane -l"
+
+# Resize panes; no prefix
+bind -N "Resize pane left" -n S-Left resize-pane -L 10
+bind -N "Resize pane right" -n S-Right resize-pane -R 10
+bind -N "Resize pane down" -n S-Down resize-pane -D 5
+bind -N "Resize pane up" -n S-Up resize-pane -U 5
+
+# Sessions: N makes a named one; next/previous are ) and ( (tmux defaults), P stays previous
+bind -N "New named session" N command-prompt -p "New session name:" "new-session -s '%%'"
+bind -N "Next session" ) switch-client -n
+bind -N "Previous session" ( switch-client -p
+bind -N "Pick a session" C-j choose-session
+bind -N "New session for this directory" C-b send-keys "~/.dotfiles/bin/tat && exit" "C-m"
+
+bind -N "Break pane to a new window" b break-pane -d
+
+set -g pane-border-lines heavy
+
+# Plugins, kept in ~/.tmux/plugins as on the Mac
+set-environment -g TMUX_PLUGIN_MANAGER_PATH "$HOME/.tmux/plugins/"
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @continuum-restore 'on'
+
+if "test ! -d ~/.tmux/plugins/tpm" \
+   "run 'git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm && ~/.tmux/plugins/tpm/bin/install_plugins'"
+run -b '~/.tmux/plugins/tpm/tpm'

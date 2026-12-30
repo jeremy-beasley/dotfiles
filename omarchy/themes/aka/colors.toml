@@ -1,0 +1,43 @@
+# aka (赤) — red, black and white. Accent is dotrb's red; it also drives window borders.
+mode = "dark"
+
+accent = "#B14242"
+selection = "#3A1D1D"
+muted = "#5A5A5A"
+
+background = "#121212"
+dark_background = "#0D0D0D"
+darker_background = "#080808"
+lighter_background = "#1C1C1C"
+
+foreground = "#D5D5D5"
+dark_foreground = "#949494"
+light_foreground = "#E6E6E6"
+bright_foreground = "#F5F5F5"
+
+# Named hues: reds and greys, with a muted green/blue kept only so diffs and graphs stay readable
+red = "#B14242"
+orange = "#D16565"
+yellow = "#E08A8A"
+green = "#8A9A7E"
+blue = "#7F8C99"
+magenta = "#C97B7B"
+cyan = "#A7A7A7"
+
+# ANSI terminal palette
+color0 = "#121212"
+color1 = "#B14242"
+color2 = "#8A9A7E"
+color3 = "#D16565"
+color4 = "#7F8C99"
+color5 = "#C97B7B"
+color6 = "#A7A7A7"
+color7 = "#D5D5D5"
+color8 = "#5A5A5A"
+color9 = "#D16565"
+color10 = "#A3B396"
+color11 = "#E08A8A"
+color12 = "#98A5B2"
+color13 = "#E0A0A0"
+color14 = "#B4B4B4"
+color15 = "#F5F5F5"

@@ -1,0 +1,6 @@
+# Black bar, red icons and text; white for attention states (recording, alerts, updates).
+background = "#0D0D0D"
+text       = "#B14242"
+active     = "#F5F5F5"
+# Uncomment for a fully opaque bar (otherwise your glass setting applies):
+# background-alpha = 1.0

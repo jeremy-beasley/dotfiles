@@ -14,7 +14,7 @@ Shout out to Lars Kappert for his excellent [intro to dotfiles](https://medium.c
 ├── install/npm.sh        # node via nvm
 ├── install.sh            # symlinks, vim-plug, brew bundle, npm, tests
 ├── nvim/                 # LazyVim, same setup as Omarchy, plus detach
-├── omarchy/themes/       # detach theme for Omarchy (Linux)
+├── omarchy/themes/       # aka theme for Omarchy (Linux), plus aka.tmux
 ├── macos/                # defaults.sh, dock.sh, iterm prefs
 ├── remote-install.sh
 ├── system/               # zsh/tmux/starship config, aliases, functions, env
@@ -38,6 +38,7 @@ Run from anywhere (it does not `git pull`; update the repo yourself first). It:
 zsh only. `.zshrc` loads, in order, `.function*`, `.env`, `.alias`, `.nvm`, `.rvm`, the `*.macos` variants, then `~/.extra/runcom/*.sh` for anything machine-specific (kept out of the repo).
 - `.alias*`, `.function*`, `.env`: shortcuts, helpers, environment.
 - `.tmux.conf`: tmux config, dark only, colors match the Ghostty theme `detach-night`.
+- `.tmux.conf.linux`: the same bindings and plugins for Omarchy, without colors. Source it from `~/.config/tmux/tmux.conf`, before the theme's tmux file.
 - `starship.toml`: prompt (via `STARSHIP_CONFIG`).
 
 ### bin/
