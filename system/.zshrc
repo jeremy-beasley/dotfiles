@@ -24,6 +24,10 @@ if is-macos; then
   for f in "$DOTFILES_DIR"/system/.{env,alias,function}.macos; do
     [[ -f $f ]] && . "$f"
   done
+elif is-linux; then
+  for f in "$DOTFILES_DIR"/system/.{env,alias,function}.linux; do
+    [[ -f $f ]] && . "$f"
+  done
 fi
 unset f d
 
@@ -73,6 +77,7 @@ setopt AUTO_CD
 
 # --- fzf / ripgrep ---------------------------------------------------------
 [[ -f ~/.fzf.zsh ]] && source ~/.fzf.zsh
+is-linux && (( $+commands[fzf] )) && source <(fzf --zsh)
 # Ctrl-R is taken by a global macOS shortcut: move fzf history search to Ctrl-F
 # and restore zsh's built-in incremental search on Ctrl-R.
 if (( $+widgets[fzf-history-widget] )); then
@@ -90,5 +95,18 @@ fi
 # --- Prompt ----------------------------------------------------------------
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
-# --- tmux: attach/create a session if not already inside one ---------------
-[[ -z $TMUX ]] && tat
+# --- Omarchy tools (Linux): what Omarchy's bash setup does, for zsh --------
+if is-linux; then
+  (( $+commands[mise] )) && eval "$(mise activate zsh)"
+  (( $+commands[zoxide] )) && eval "$(zoxide init zsh --cmd cd)"
+  # Keep Omarchy's claude/codex account switchers first on PATH, after mise changes it
+  _omarchy_agent_accounts_first() {
+    local d="$HOME/.local/state/omarchy/agent-accounts/bin"
+    [[ -d $d ]] && path=("$d" ${path:#$d})
+  }
+  precmd_functions+=(_omarchy_agent_accounts_first)
+  _omarchy_agent_accounts_first
+fi
+
+# --- tmux: attach/create a session if not already inside one (Mac only) ----
+if is-macos && [[ -z $TMUX ]]; then tat; fi

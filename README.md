@@ -35,7 +35,8 @@ Run from anywhere (it does not `git pull`; update the repo yourself first). It:
 6. Runs the bats tests, then any `~/.extra/install.sh`.
 
 ### system/
-zsh only. `.zshrc` loads, in order, `.function*`, `.env`, `.alias`, `.nvm`, `.rvm`, the `*.macos` variants, then `~/.extra/runcom/*.sh` for anything machine-specific (kept out of the repo).
+zsh only. `.zshrc` loads, in order, `.function*`, `.env`, `.alias`, `.nvm`, `.rvm`, the `*.macos` or `*.linux` variants, then `~/.extra/runcom/*.sh` for anything machine-specific (kept out of the repo).
+- On Omarchy, link it by hand (`ln -s ~/.dotfiles/system/.zshrc ~/.zshrc`) rather than running `install.sh`. The `*.linux` files and the end of `.zshrc` bring over what Omarchy only sets up for bash: its PATH, aliases, mise, zoxide and fzf. tmux starts on its own only on the Mac.
 - `.alias*`, `.function*`, `.env`: shortcuts, helpers, environment.
 - `.tmux.conf`: tmux config, dark only, colors match the Ghostty theme `detach-night`.
 - `.tmux.conf.linux`: the same bindings and plugins for Omarchy, without colors. Source it from `~/.config/tmux/tmux.conf`, before the theme's tmux file.

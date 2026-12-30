@@ -19,6 +19,7 @@ get() {
 
 # Feature detection
 is-macos() { [[ "$OSTYPE" =~ ^darwin ]] || return 1; }
+is-linux() { [[ "$OSTYPE" =~ ^linux ]] || return 1; }
 
 is-executable() {
   type "$1" > /dev/null 2>&1 || return 1;

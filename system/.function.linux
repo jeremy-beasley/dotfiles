@@ -1,0 +1,11 @@
+# Functions for Linux (Omarchy) only
+
+# Omarchy has these as aliases or tools of its own
+unfunction ff fd diff 2>/dev/null
+
+# Omarchy's own functions, which it only sets up for bash
+n() { if [ "$#" -eq 0 ]; then command nvim . ; else command nvim "$@"; fi; }
+open() ( xdg-open "$@" >/dev/null 2>&1 & )
+
+# Local IP address (the Mac has `ipconfig getifaddr en0`)
+localip() { ip -4 route get 1.1.1.1 | awk '{for (i = 1; i < NF; i++) if ($i == "src") { print $(i + 1); exit }}'; }

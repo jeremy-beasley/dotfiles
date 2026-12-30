@@ -1,0 +1,21 @@
+# Aliases for Linux (Omarchy) only
+
+# Omarchy's own aliases, which it only sets up for bash
+if is-executable eza; then
+  alias ls='eza -lh --group-directories-first --icons=auto'
+  alias lsa='ls -a'
+  alias lt='eza --tree --level=2 --long --icons --git'
+  alias lta='lt -a'
+fi
+alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
+alias a='omarchy-agent --inline'
+alias c='opencode --auto'
+alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
+alias cy='codex --approve-for-me'
+alias ca='agy --dangerously-skip-permissions'
+alias d='docker'
+alias t='tmux attach || tmux new -s Work'
+
+# Linux versions of macOS aliases
+alias pubkey="wl-copy < ~/.ssh/id_ed25519.pub && printf '=> Public key copied to clipboard.\n'"
+alias cpwd="pwd | tr -d '\n' | wl-copy"
